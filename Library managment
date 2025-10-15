@@ -1,0 +1,59 @@
+class Library:
+    def _init_(self):
+        self.books = {"Tamil": 5, "English": 5, "Maths": 5}
+
+    def show_books(self):
+        print("\n📚 Available Books:")
+        for book, count in self.books.items():
+            print(f"{book}: {count} left")
+
+    def buy_book(self, book_name):
+        if book_name in self.books and self.books[book_name] > 0:
+            self.books[book_name] -= 1
+            print(f"✅ You bought '{book_name}' book.")
+        else:
+            print(f"❌ '{book_name}' is not available or out of stock.")
+
+    def remaining_books(self):
+        print("\n📖 Remaining Books:")
+        for book, count in self.books.items():
+            print(f"{book}: {count}")
+
+    def refund_book(self, book_name):
+        if book_name in self.books:
+            self.books[book_name] += 1
+            print(f"🔁 '{book_name}' book refunded successfully.")
+        else:
+            print(f"❌ '{book_name}' book not found in library.")
+lib = Library()
+
+while True:
+    print("\n--- 📘 Welcome to the Library ---")
+    print("1. Show available books")
+    print("2. Buy a book")
+    print("3. Refund a book")
+    print("4. Show remaining books")
+    print("5. Exit")
+
+    choice = input("\nEnter your choice (1-5): ")
+
+    if choice == '1':
+        lib.show_books()
+
+    elif choice == '2':
+        book = input("Enter book name to buy (Tamil/English/Maths): ").capitalize()
+        lib.buy_book(book)
+
+    elif choice == '3':
+        book = input("Enter book name to refund (Tamil/English/Maths): ").capitalize()
+        lib.refund_book(book)
+
+    elif choice == '4':
+        lib.remaining_books()
+
+    elif choice == '5':
+        print("👋 Thank you for visiting the library!")
+        break
+
+    else:
+        print("❌ Invalid choice! Please enter a number between 1 and 5.")
